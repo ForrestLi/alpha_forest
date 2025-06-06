@@ -35,7 +35,7 @@ def vaid_shanghai_ticker_generator():
 
 
 def vaid_hk_ticker_generator():
-    for i in range(10001, 19999):
+    for i in range(10001, 14999):
         yield str(i)[1:] + ".HK"
 
 

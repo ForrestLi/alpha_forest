@@ -1,5 +1,6 @@
 import math
 import yfinance as yf
+import numpy as np
 
 
 class Stock_Info:
@@ -200,3 +201,169 @@ class Stock_Info:
         else:
             print(f"{self.ticker_name} is less than 4 years, so will not be considered")
             return False, average_roe
+
+    def analyze_dividend_history(self, min_years=5, min_growth_rate=0.02):
+        """
+        Analyzes dividend history for consistency and growth
+        Returns: (has_consistent_dividends, avg_growth_rate, years_of_dividends)
+        """
+        try:
+            dividends = self._ticker.dividends.resample("YE").sum()
+            if len(dividends) < min_years:
+                return False, 0, len(dividends)
+            
+            growth_rates = []
+            for i in range(1, len(dividends)):
+                if dividends.iloc[i-1] > 0:
+                    growth_rate = (dividends.iloc[i] - dividends.iloc[i-1]) / dividends.iloc[i-1]
+                    growth_rates.append(growth_rate)
+            
+            avg_growth_rate = np.mean(growth_rates) if growth_rates else 0
+            consistent_growth = avg_growth_rate >= min_growth_rate
+            
+            return consistent_growth, avg_growth_rate, len(dividends)
+        except:
+            return False, 0, 0
+
+    def get_debt_to_equity_ratio(self):
+        """
+        Calculates the debt-to-equity ratio
+        Buffett typically prefers companies with D/E ratio < 0.5
+        """
+        try:
+            balance_sheet = self._ticker.balance_sheet
+            total_debt = balance_sheet.iloc[:, 0].get("Total Debt", 0)
+            if not total_debt:
+                total_debt = (
+                    balance_sheet.iloc[:, 0].get("Long Term Debt", 0) +
+                    balance_sheet.iloc[:, 0].get("Short Term Debt", 0)
+                )
+            equity = balance_sheet.iloc[:, 0]["Total Stockholder Equity"]
+            return total_debt / equity if equity else float('inf')
+        except:
+            return float('inf')
+
+    def get_interest_coverage_ratio(self):
+        """
+        Calculates interest coverage ratio (EBIT / Interest Expense)
+        Buffett prefers companies with ratio > 3
+        """
+        try:
+            income_stmt = self._ticker.income_stmt
+            ebit = income_stmt.iloc[:, 0].get("EBIT", 0)
+            if not ebit:
+                ebit = income_stmt.iloc[:, 0]["Operating Income"]
+            interest_expense = abs(income_stmt.iloc[:, 0].get("Interest Expense", 0))
+            return ebit / interest_expense if interest_expense else float('inf')
+        except:
+            return 0
+
+    def analyze_free_cash_flow(self, min_years=5):
+        """
+        Analyzes free cash flow trend
+        Returns: (has_positive_fcf, avg_fcf_growth, years_of_data)
+        """
+        try:
+            cash_flow = self._ticker.cash_flow
+            fcf_list = []
+            
+            for i in range(min(min_years, len(cash_flow.columns))):
+                operating_cash = cash_flow.iloc[:, i]["Operating Cash Flow"]
+                capex = abs(cash_flow.iloc[:, i].get("Capital Expenditure", 0))
+                fcf = operating_cash - capex
+                fcf_list.append(fcf)
+            
+            if not fcf_list:
+                return False, 0, 0
+                
+            avg_fcf = np.mean(fcf_list)
+            fcf_growth = (fcf_list[0] - fcf_list[-1]) / abs(fcf_list[-1]) if len(fcf_list) > 1 else 0
+            
+            return avg_fcf > 0, fcf_growth, len(fcf_list)
+        except:
+            return False, 0, 0
+
+    def analyze_earnings_stability(self, min_years=5):
+        """
+        Analyzes earnings stability
+        Returns: (is_stable, coefficient_of_variation, years_of_data)
+        """
+        try:
+            income_stmt = self._ticker.income_stmt
+            earnings = []
+            
+            for i in range(min(min_years, len(income_stmt.columns))):
+                net_income = income_stmt.iloc[:, i]["Net Income"]
+                earnings.append(net_income)
+            
+            if not earnings:
+                return False, float('inf'), 0
+                
+            earnings = np.array(earnings)
+            cv = np.std(earnings) / np.mean(earnings) if np.mean(earnings) != 0 else float('inf')
+            
+            # Consider earnings stable if CV < 0.25 (industry standard)
+            return cv < 0.25, cv, len(earnings)
+        except:
+            return False, float('inf'), 0
+
+    def buffett_analysis(self):
+        """
+        Comprehensive Buffett-style analysis
+        Returns a dict with analysis results and a total score (max 10 points)
+        """
+        score = 0
+        analysis = {}
+        
+        # 1. ROE Analysis (0-2 points)
+        roe_result = self.roe_filter(0.15, 0.09)
+        analysis['roe'] = {'pass': roe_result[0], 'value': roe_result[1]}
+        if roe_result[0]:
+            score += 2
+        
+        # 2. Dividend Analysis (0-2 points)
+        div_result = self.analyze_dividend_history()
+        analysis['dividend'] = {
+            'consistent': div_result[0],
+            'growth_rate': div_result[1],
+            'years': div_result[2]
+        }
+        if div_result[0]:
+            score += 2
+        
+        # 3. Debt Analysis (0-2 points)
+        de_ratio = self.get_debt_to_equity_ratio()
+        interest_coverage = self.get_interest_coverage_ratio()
+        analysis['debt'] = {
+            'de_ratio': de_ratio,
+            'interest_coverage': interest_coverage
+        }
+        if de_ratio < 0.5:
+            score += 1
+        if interest_coverage > 3:
+            score += 1
+        
+        # 4. Free Cash Flow Analysis (0-2 points)
+        fcf_result = self.analyze_free_cash_flow()
+        analysis['fcf'] = {
+            'positive': fcf_result[0],
+            'growth': fcf_result[1],
+            'years': fcf_result[2]
+        }
+        if fcf_result[0]:
+            score += 1
+        if fcf_result[1] > 0:
+            score += 1
+        
+        # 5. Earnings Stability (0-2 points)
+        earnings_result = self.analyze_earnings_stability()
+        analysis['earnings_stability'] = {
+            'stable': earnings_result[0],
+            'variation': earnings_result[1],
+            'years': earnings_result[2]
+        }
+        if earnings_result[0]:
+            score += 2
+        
+        analysis['total_score'] = score
+        return analysis
