@@ -36,7 +36,7 @@ def roe_filter():
                         f"ticker {ticker} with roe = {average_roe} has been appended to stock watch list"
                     )
                     # pickle_file_path = "D:/alpha_forest/data"
-                    # yt = stock._ticker
+                    # yt = stock._ticker3
                     # for attr in dir(yt):
                     #    if isinstance(getattr(ticker, attr), pd.DataFrame):
                     #        yt.__getattribute__(attr).to_pickle(
@@ -130,10 +130,10 @@ def save_results_to_csv(stock_list, filename="buffett_analysis_results.csv"):
 
 
 # step 1:
-stock_watch_list = roe_filter()
-stock_watch_list.sort(key=lambda a: a[1])
-logger.info(f"raw stock watch list: {stock_watch_list}")
-print(f"final target with score:: {piotroski_score_filter(stock_watch_list)}")
+#stock_watch_list = roe_filter()
+#stock_watch_list.sort(key=lambda a: a[1])
+#logger.info(f"raw stock watch list: {stock_watch_list}")
+#print(f"final target with score:: {piotroski_score_filter(stock_watch_list)}")
 
 """Rank from lowest score to highest score for further analysis: remove the ones less than score 5 
 [ final target [(
