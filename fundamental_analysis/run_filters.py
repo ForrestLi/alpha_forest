@@ -23,12 +23,12 @@ def roe_filter():
         vaid_hk_ticker_generator(),
         vaid_techboard_ticker_generator(),
         vaid_b_ticker_generator(),
-        sp_500_generator(),
+        #sp_500_generator(),
     ]:
         for ticker in generator:
             try:
                 stock = Stock_Info(ticker)
-                roe = stock.roe_filter(0.15, 0.09)
+                roe = stock.roe_filter(0.20, 0.15)
                 if roe[0]:
                     average_roe = roe[1]
                     stock_watch_list.append((ticker, average_roe))
@@ -75,7 +75,7 @@ def buffett_style_filter(min_score=7):
         vaid_shanghai_ticker_generator(),
         vaid_hk_ticker_generator(),
         vaid_techboard_ticker_generator(),
-        sp_500_generator(),
+        #sp_500_generator(),
     ]:
         for ticker in generator:
             try:
