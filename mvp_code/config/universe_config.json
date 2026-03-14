@@ -1,0 +1,43 @@
+{
+  "universe_tiers": {
+    "Tier 1 - Core Holdings": {
+      "description": "Large-cap Chinese tech and US mega-caps (ROE>15%)",
+      "stocks": ["BABA", "0700.HK", "PDD", "META"],
+      "max_position": 0.25
+    },
+    "Tier 2 - Growth": {
+      "description": "High-growth tech and emerging platforms (ROE 8.0-8.3)",
+      "stocks": ["NVDA", "SE", "03690.HK", "DIDIY", "UBER", "AMZN", "MAT", "300308.SZ", "NUS", "UPXT", "SLAB", "BIDU"],
+      "max_position": 0.15
+    },
+    "Tier 3 - Value": {
+      "description": "Steady growth - financials, healthcare (ROE 7.5-7.9)",
+      "stocks": ["601318.SS", "601138.SS", "MU", "000660.KS", "GOOGL", "UNH", "600690.SS", "HII", "300750.SZ", "600276.SS", "207940.KS", "300760.SZ", "LMAT", "TAK", "600760.SS", "BILI", "02331.HK", "300730.SZ", "300033.SZ", "002475.SZ", "00388.HK"],
+      "max_position": 0.20
+    },
+    "Tier 4 - Special": {
+      "description": "Low elasticity defensive - consumer, energy (ROE 6.7-7.4)",
+      "stocks": ["SSNGY", "SFTBY", "002415.SZ", "000538.SZ", "601088.SS", "JD", "AAPL", "XOM", "VALE", "PBR", "TEPC", "600519.SS", "000858.SZ", "000568.SZ", "600436.SS", "603288.SS", "09633.HK", "002271.SZ"],
+      "max_position": 0.10
+    }
+  },
+  "regime_settings": {
+    "bull": {
+      "position_multiplier": 1.0,
+      "margin_of_safety_adjustment": -0.10
+    },
+    "bear": {
+      "position_multiplier": 0.5,
+      "margin_of_safety_adjustment": 0.15
+    },
+    "highvol": {
+      "position_multiplier": 0.3,
+      "margin_of_safety_adjustment": 0.25
+    }
+  },
+  "backtest_settings": {
+    "train_weeks": 26,
+    "test_weeks": 4,
+    "min_train_weeks": 12
+  }
+}

@@ -29,8 +29,8 @@ class Config:
         '0168.HK', '1579.HK', '9988.HK', '600459.SS', '600598.SS',
         '601611.SS', '002043.SZ', '000895.SZ', '6690.HK', '000937.SZ',
         '1811.HK', 'DIDIY', '600887.SS', '002415.SZ',
-        '1277.HK', '1922.HK', '4336.HK', '0331.HK', '1730.HK',
-        '1755.HK', '2293.HK', '000661.SZ', '000858.SZ', '002032.SZ',
+        '1277.HK', '1922.HK', '4336.HK', '6668.HK','0331.HK', '1730.HK',
+        '000661.SZ', '000858.SZ',
         '002043.SZ', '002372.SZ', '002415.SZ', '002475.SZ', '002555.SZ',
         '002648.SZ', '002833.SZ', '002884.SZ', '600803.SS', '601100.SS',
         '601882.SS', '603195.SS', '603279.SS', '603288.SS', '603444.SS',
@@ -173,184 +173,195 @@ class Config:
 
     # Industry-specific DCF parameters with conservative traditional industry focus
     INDUSTRY_PARAMS = {
-        # Traditional industries - conservative, dividend-focused
-        'Food & Beverage': {'growth_rate': 0.02, 'discount_rate': 0.08, 'terminal_growth': 0.01, 'dividend_weight': 0.8,
-                            'dividend_growth': 0.03},  # Conservative growth
-        'Food': {'growth_rate': 0.02, 'discount_rate': 0.08, 'terminal_growth': 0.01, 'dividend_weight': 0.8,
-                 'dividend_growth': 0.03},
-        'Food Processing': {'growth_rate': 0.02, 'discount_rate': 0.08, 'terminal_growth': 0.01, 'dividend_weight': 0.8,
-                            'dividend_growth': 0.03},
-        'Dairy Products': {'growth_rate': 0.02, 'discount_rate': 0.08, 'terminal_growth': 0.01, 'dividend_weight': 0.8,
-                           'dividend_growth': 0.03},
-        'Baijiu': {'growth_rate': 0.03, 'discount_rate': 0.08, 'terminal_growth': 0.01, 'dividend_weight': 0.8,
-                   'dividend_growth': 0.03},  # Premium brand growth
-        'Non-ferrous Metals': {'growth_rate': 0.01, 'discount_rate': 0.09, 'terminal_growth': 0.005,
-                               'dividend_weight': 0.7, 'dividend_growth': 0.01},  # Low growth, high risk
-        'Agriculture': {'growth_rate': 0.01, 'discount_rate': 0.08, 'terminal_growth': 0.005, 'dividend_weight': 0.7,
-                        'dividend_growth': 0.01},
-        'Construction': {'growth_rate': 0.01, 'discount_rate': 0.09, 'terminal_growth': 0.005, 'dividend_weight': 0.6,
-                         'dividend_growth': 0.00},  # Low growth, volatile
-        'Building Materials': {'growth_rate': 0.01, 'discount_rate': 0.09, 'terminal_growth': 0.005,
-                               'dividend_weight': 0.6, 'dividend_growth': 0.00},
-        'Home Appliances': {'growth_rate': 0.02, 'discount_rate': 0.09, 'terminal_growth': 0.01, 'dividend_weight': 0.7,
-                            'dividend_growth': 0.01},
-        'Small Appliances': {'growth_rate': 0.02, 'discount_rate': 0.09, 'terminal_growth': 0.01,
+        # Traditional industries - Drastically reduced expectations
+        'Food & Beverage': {'growth_rate': 0.005, 'discount_rate': 0.10, 'terminal_growth': 0.002,
+                            'dividend_weight': 0.8,
+                            'dividend_growth': 0.005},  # 增长率下调75%，折现率提高
+        'Food': {'growth_rate': 0.005, 'discount_rate': 0.10, 'terminal_growth': 0.002, 'dividend_weight': 0.8,
+                 'dividend_growth': 0.005},
+        'Food Processing': {'growth_rate': 0.005, 'discount_rate': 0.10, 'terminal_growth': 0.002,
+                            'dividend_weight': 0.8,
+                            'dividend_growth': 0.005},
+        'Dairy Products': {'growth_rate': 0.005, 'discount_rate': 0.10, 'terminal_growth': 0.002,
+                           'dividend_weight': 0.8,
+                           'dividend_growth': 0.005},
+        'Baijiu': {'growth_rate': 0.01, 'discount_rate': 0.09, 'terminal_growth': 0.003, 'dividend_weight': 0.8,
+                   'dividend_growth': 0.01},  # 相对防御性较强，但增长率仍下调67%
+        'Non-ferrous Metals': {'growth_rate': -0.01, 'discount_rate': 0.11, 'terminal_growth': -0.005,
+                               'dividend_weight': 0.6, 'dividend_growth': -0.02},  # 负增长，高风险
+        'Agriculture': {'growth_rate': -0.005, 'discount_rate': 0.10, 'terminal_growth': -0.003, 'dividend_weight': 0.6,
+                        'dividend_growth': 0.00},
+        'Construction': {'growth_rate': -0.02, 'discount_rate': 0.12, 'terminal_growth': -0.01, 'dividend_weight': 0.4,
+                         'dividend_growth': -0.03},  # 建筑业负增长，反映日本经验
+        'Building Materials': {'growth_rate': -0.02, 'discount_rate': 0.12, 'terminal_growth': -0.01,
+                               'dividend_weight': 0.4, 'dividend_growth': -0.03},
+        'Home Appliances': {'growth_rate': 0.005, 'discount_rate': 0.11, 'terminal_growth': 0.002,
+                            'dividend_weight': 0.7,
+                            'dividend_growth': 0.00},
+        'Small Appliances': {'growth_rate': 0.003, 'discount_rate': 0.11, 'terminal_growth': 0.001,
                              'dividend_weight': 0.6, 'dividend_growth': 0.00},
-        'Seasoning': {'growth_rate': 0.03, 'discount_rate': 0.08, 'terminal_growth': 0.01, 'dividend_weight': 0.8,
-                      'dividend_growth': 0.03},  # Brand loyalty growth
-        'Coal': {'growth_rate': -0.01, 'discount_rate': 0.08, 'terminal_growth': -0.005, 'dividend_weight': 0.8,
-                 'dividend_growth': 0.00},  # Declining industry
-        'Power': {'growth_rate': 0.01, 'discount_rate': 0.07, 'terminal_growth': 0.005, 'dividend_weight': 0.9,
-                  'dividend_growth': 0.02},  # Stable, high dividend
-        'Transportation': {'growth_rate': 0.01, 'discount_rate': 0.08, 'terminal_growth': 0.005, 'dividend_weight': 0.8,
-                           'dividend_growth': 0.01},
-        'Shipping': {'growth_rate': 0.00, 'discount_rate': 0.09, 'terminal_growth': 0.00, 'dividend_weight': 0.6,
-                     'dividend_growth': 0.00},  # Highly volatile
-        'Logistics': {'growth_rate': 0.03, 'discount_rate': 0.08, 'terminal_growth': 0.01, 'dividend_weight': 0.7,
-                      'dividend_growth': 0.01},
-        'Courier': {'growth_rate': 0.04, 'discount_rate': 0.08, 'terminal_growth': 0.01, 'dividend_weight': 0.7,
-                    'dividend_growth': 0.01},
-        'Banking': {'growth_rate': 0.01, 'discount_rate': 0.07, 'terminal_growth': 0.005, 'dividend_weight': 0.9,
-                    'dividend_growth': 0.01},  # Stable, high dividend
-        'Securities': {'growth_rate': 0.02, 'discount_rate': 0.08, 'terminal_growth': 0.01, 'dividend_weight': 0.6,
-                       'dividend_growth': 0.00},  # Volatile, lower dividend
-        'Real Estate': {'growth_rate': 0.00, 'discount_rate': 0.08, 'terminal_growth': 0.00, 'dividend_weight': 0.7,
-                        'dividend_growth': 0.00},  # Volatile
-        'Real Estate Services': {'growth_rate': 0.02, 'discount_rate': 0.08, 'terminal_growth': 0.01,
-                                 'dividend_weight': 0.7, 'dividend_growth': 0.01},
-        'Property Management': {'growth_rate': 0.04, 'discount_rate': 0.08, 'terminal_growth': 0.01,
-                                'dividend_weight': 0.8, 'dividend_growth': 0.02},  # Growing sector
-        'Utilities': {'growth_rate': 0.01, 'discount_rate': 0.07, 'terminal_growth': 0.005, 'dividend_weight': 0.95,
-                      'dividend_growth': 0.02},  # Very stable, high dividend
-        'Gas': {'growth_rate': 0.01, 'discount_rate': 0.07, 'terminal_growth': 0.005, 'dividend_weight': 0.9,
-                'dividend_growth': 0.02},  # Stable, high dividend
-        'Environmental Protection': {'growth_rate': 0.05, 'discount_rate': 0.08, 'terminal_growth': 0.02,
-                                     'dividend_weight': 0.6, 'dividend_growth': 0.00},  # Government-supported growth
-        'Education': {'growth_rate': 0.02, 'discount_rate': 0.08, 'terminal_growth': 0.01, 'dividend_weight': 0.5,
-                      'dividend_growth': 0.00},  # Regulatory risk
-        'Food Service': {'growth_rate': 0.02, 'discount_rate': 0.08, 'terminal_growth': 0.01, 'dividend_weight': 0.6,
-                         'dividend_growth': 0.00},  # Competitive
-        'Fertilizer': {'growth_rate': 0.01, 'discount_rate': 0.08, 'terminal_growth': 0.005, 'dividend_weight': 0.7,
-                       'dividend_growth': 0.01},  # Commodity
-        'Footwear Manufacturing': {'growth_rate': 0.01, 'discount_rate': 0.09, 'terminal_growth': 0.005,
-                                   'dividend_weight': 0.5, 'dividend_growth': 0.00},  # Competitive
-        # Growth industries - more optimistic with higher DCF weight
-        'Internet': {'growth_rate': 0.12, 'discount_rate': 0.11, 'terminal_growth': 0.04, 'dividend_weight': 0.1,
-                     'dividend_growth': 0.01},  # High growth, low dividend
-        'Internet Transportation': {'growth_rate': 0.10, 'discount_rate': 0.12, 'terminal_growth': 0.04,
-                                    'dividend_weight': 0.05, 'dividend_growth': 0.00},
-        'Internet Advertising': {'growth_rate': 0.08, 'discount_rate': 0.10, 'terminal_growth': 0.03,
-                                 'dividend_weight': 0.1, 'dividend_growth': 0.00},
-        'Security': {'growth_rate': 0.07, 'discount_rate': 0.10, 'terminal_growth': 0.03, 'dividend_weight': 0.2,
-                     'dividend_growth': 0.01},
-        'Biopharmaceuticals': {'growth_rate': 0.08, 'discount_rate': 0.10, 'terminal_growth': 0.03,
-                               'dividend_weight': 0.1, 'dividend_growth': 0.00},  # High R&D investment
-        'Medical Devices': {'growth_rate': 0.07, 'discount_rate': 0.09, 'terminal_growth': 0.03, 'dividend_weight': 0.2,
-                            'dividend_growth': 0.01},
-        'Gaming': {'growth_rate': 0.08, 'discount_rate': 0.11, 'terminal_growth': 0.03, 'dividend_weight': 0.1,
-                   'dividend_growth': 0.00},
-        'Electronics Manufacturing': {'growth_rate': 0.06, 'discount_rate': 0.10, 'terminal_growth': 0.02,
-                                      'dividend_weight': 0.2, 'dividend_growth': 0.01},
-        'Chemical': {'growth_rate': 0.04, 'discount_rate': 0.09, 'terminal_growth': 0.02, 'dividend_weight': 0.3,
-                     'dividend_growth': 0.01},
-        'Machinery': {'growth_rate': 0.04, 'discount_rate': 0.09, 'terminal_growth': 0.02, 'dividend_weight': 0.3,
-                      'dividend_growth': 0.01},
-        'Automation': {'growth_rate': 0.07, 'discount_rate': 0.10, 'terminal_growth': 0.03, 'dividend_weight': 0.2,
-                       'dividend_growth': 0.01},
-        'New Energy': {'growth_rate': 0.10, 'discount_rate': 0.11, 'terminal_growth': 0.04, 'dividend_weight': 0.1,
-                       'dividend_growth': 0.00},
-        'default': {'growth_rate': 0.05, 'discount_rate': 0.09, 'terminal_growth': 0.02, 'dividend_weight': 0.4,
-                    'dividend_growth': 0.01}
+        'Seasoning': {'growth_rate': 0.01, 'discount_rate': 0.10, 'terminal_growth': 0.003, 'dividend_weight': 0.8,
+                      'dividend_growth': 0.01},  # 品牌忠诚度提供一定防御
+        'Coal': {'growth_rate': -0.03, 'discount_rate': 0.12, 'terminal_growth': -0.015, 'dividend_weight': 0.7,
+                 'dividend_growth': -0.05},  # 夕阳行业加速下滑
+        'Power': {'growth_rate': 0.003, 'discount_rate': 0.09, 'terminal_growth': 0.001, 'dividend_weight': 0.9,
+                  'dividend_growth': 0.005},  # 公用事业相对稳定
+        'Transportation': {'growth_rate': 0.002, 'discount_rate': 0.10, 'terminal_growth': 0.001,
+                           'dividend_weight': 0.7,
+                           'dividend_growth': 0.00},
+        'Shipping': {'growth_rate': -0.01, 'discount_rate': 0.12, 'terminal_growth': -0.005, 'dividend_weight': 0.5,
+                     'dividend_growth': -0.02},  # 高度周期性行业
+        'Logistics': {'growth_rate': 0.01, 'discount_rate': 0.10, 'terminal_growth': 0.003, 'dividend_weight': 0.6,
+                      'dividend_growth': 0.00},
+        'Courier': {'growth_rate': 0.02, 'discount_rate': 0.10, 'terminal_growth': 0.005, 'dividend_weight': 0.6,
+                    'dividend_growth': 0.00},  # 相对增速较高但大幅下调
+        'Banking': {'growth_rate': 0.00, 'discount_rate': 0.09, 'terminal_growth': 0.000, 'dividend_weight': 0.9,
+                    'dividend_growth': 0.00},  # 零增长，反映日本银行困境
+        'Securities': {'growth_rate': 0.005, 'discount_rate': 0.11, 'terminal_growth': 0.002, 'dividend_weight': 0.5,
+                       'dividend_growth': -0.01},  # 波动性大，增长有限
+        'Real Estate': {'growth_rate': -0.03, 'discount_rate': 0.13, 'terminal_growth': -0.015, 'dividend_weight': 0.6,
+                        'dividend_growth': -0.04},  # 房地产负增长，高风险
+        'Real Estate Services': {'growth_rate': 0.005, 'discount_rate': 0.10, 'terminal_growth': 0.002,
+                                 'dividend_weight': 0.6, 'dividend_growth': 0.00},
+        'Property Management': {'growth_rate': 0.02, 'discount_rate': 0.10, 'terminal_growth': 0.005,
+                                'dividend_weight': 0.7, 'dividend_growth': 0.01},  # 物业仍有一定增长
+        'Utilities': {'growth_rate': 0.002, 'discount_rate': 0.08, 'terminal_growth': 0.001, 'dividend_weight': 0.95,
+                      'dividend_growth': 0.005},  # 公用事业非常稳定
+        'Gas': {'growth_rate': 0.002, 'discount_rate': 0.09, 'terminal_growth': 0.001, 'dividend_weight': 0.9,
+                'dividend_growth': 0.005},  # 稳定，高股息
+        'Environmental Protection': {'growth_rate': 0.02, 'discount_rate': 0.10, 'terminal_growth': 0.008,
+                                     'dividend_weight': 0.5, 'dividend_growth': 0.00},  # 政策支持，但增速下调
+        'Education': {'growth_rate': 0.005, 'discount_rate': 0.11, 'terminal_growth': 0.002, 'dividend_weight': 0.3,
+                      'dividend_growth': -0.01},  # 监管风险高
+        'Food Service': {'growth_rate': 0.003, 'discount_rate': 0.11, 'terminal_growth': 0.001, 'dividend_weight': 0.5,
+                         'dividend_growth': -0.01},  # 竞争激烈，增长有限
+        'Fertilizer': {'growth_rate': 0.00, 'discount_rate': 0.10, 'terminal_growth': 0.000, 'dividend_weight': 0.6,
+                       'dividend_growth': 0.00},  # 商品行业零增长
+        'Footwear Manufacturing': {'growth_rate': -0.005, 'discount_rate': 0.12, 'terminal_growth': -0.003,
+                                   'dividend_weight': 0.4, 'dividend_growth': -0.02},  # 竞争激烈，负增长
+
+        # Growth industries - Drastically reduced growth expectations
+        'Internet': {'growth_rate': 0.04, 'discount_rate': 0.14, 'terminal_growth': 0.015, 'dividend_weight': 0.2,
+                     'dividend_growth': 0.00},  # 互联网增长率从12%降至4%
+        'Internet Transportation': {'growth_rate': 0.03, 'discount_rate': 0.15, 'terminal_growth': 0.012,
+                                    'dividend_weight': 0.1, 'dividend_growth': 0.00},
+        'Internet Advertising': {'growth_rate': 0.03, 'discount_rate': 0.13, 'terminal_growth': 0.012,
+                                 'dividend_weight': 0.15, 'dividend_growth': 0.00},
+        'Security': {'growth_rate': 0.03, 'discount_rate': 0.12, 'terminal_growth': 0.01, 'dividend_weight': 0.3,
+                     'dividend_growth': 0.00},  # 安防行业增速下调
+        'Biopharmaceuticals': {'growth_rate': 0.04, 'discount_rate': 0.12, 'terminal_growth': 0.015,
+                               'dividend_weight': 0.2, 'dividend_growth': 0.00},  # 医药仍有防御性但增速下调
+        'Medical Devices': {'growth_rate': 0.03, 'discount_rate': 0.11, 'terminal_growth': 0.01, 'dividend_weight': 0.3,
+                            'dividend_growth': 0.00},
+        'Gaming': {'growth_rate': 0.03, 'discount_rate': 0.13, 'terminal_growth': 0.01, 'dividend_weight': 0.2,
+                   'dividend_growth': 0.00},  # 游戏行业增速大幅下调
+        'Electronics Manufacturing': {'growth_rate': 0.02, 'discount_rate': 0.12, 'terminal_growth': 0.008,
+                                      'dividend_weight': 0.3, 'dividend_growth': 0.00},  # 制造业增长有限
+        'Chemical': {'growth_rate': 0.01, 'discount_rate': 0.11, 'terminal_growth': 0.005, 'dividend_weight': 0.4,
+                     'dividend_growth': 0.00},
+        'Machinery': {'growth_rate': 0.01, 'discount_rate': 0.12, 'terminal_growth': 0.005, 'dividend_weight': 0.4,
+                      'dividend_growth': 0.00},
+        'Automation': {'growth_rate': 0.03, 'discount_rate': 0.12, 'terminal_growth': 0.01, 'dividend_weight': 0.3,
+                       'dividend_growth': 0.00},  # 自动化仍有一定增长
+        'New Energy': {'growth_rate': 0.05, 'discount_rate': 0.13, 'terminal_growth': 0.02, 'dividend_weight': 0.2,
+                       'dividend_growth': 0.00},  # 新能源仍有增长但幅度下调
+
+        'default': {'growth_rate': 0.015, 'discount_rate': 0.11, 'terminal_growth': 0.005, 'dividend_weight': 0.5,
+                    'dividend_growth': 0.00}
     }
 
-    # Model weights for different industries - DCF gets higher weight for traditional industries
+    # Model weights for different industries - Reduced expectations reflecting "Japanization" scenario
     MODEL_WEIGHTS = {
-        # Traditional industries - DCF focused
-        'Food & Beverage': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                            'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Food': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                 'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Dairy Products': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                           'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Baijiu': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                   'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Non-ferrous Metals': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                               'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Agriculture': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                        'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Construction': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                         'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Building Materials': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                               'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Home Appliances': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                            'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Small Appliances': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                             'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Seasoning': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                      'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Coal': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                 'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Power': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                  'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Transportation': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                           'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Shipping': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                     'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Logistics': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                      'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Courier': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                    'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Banking': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                    'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Securities': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                       'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Real Estate': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                        'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Real Estate Services': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                                 'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Property Management': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                                'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Utilities': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                      'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Gas': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Environmental Protection': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                                     'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Education': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                      'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Food Service': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                         'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Fertilizer': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                       'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        'Footwear Manufacturing': {'pessimistic': [0.6, 0.2, 0.1, 0.1], 'neutral': [0.7, 0.15, 0.1, 0.05],
-                                   'optimistic': [0.8, 0.1, 0.05, 0.05]},
-        # Growth industries - more diversified but with higher growth model weights
-        'Internet': {'pessimistic': [0.3, 0.3, 0.2, 0.2], 'neutral': [0.4, 0.3, 0.2, 0.1],
-                     'optimistic': [0.5, 0.2, 0.2, 0.1]},
-        'Internet Transportation': {'pessimistic': [0.3, 0.3, 0.2, 0.2], 'neutral': [0.4, 0.3, 0.2, 0.1],
-                                    'optimistic': [0.5, 0.2, 0.2, 0.1]},
-        'Internet Advertising': {'pessimistic': [0.3, 0.3, 0.2, 0.2], 'neutral': [0.4, 0.3, 0.2, 0.1],
-                                 'optimistic': [0.5, 0.2, 0.2, 0.1]},
-        'Security': {'pessimistic': [0.4, 0.3, 0.2, 0.1], 'neutral': [0.5, 0.25, 0.15, 0.1],
-                     'optimistic': [0.6, 0.2, 0.1, 0.1]},
-        'Biopharmaceuticals': {'pessimistic': [0.4, 0.3, 0.1, 0.2], 'neutral': [0.5, 0.25, 0.1, 0.15],
-                               'optimistic': [0.6, 0.2, 0.05, 0.15]},
-        'Medical Devices': {'pessimistic': [0.5, 0.2, 0.2, 0.1], 'neutral': [0.6, 0.2, 0.1, 0.1],
-                            'optimistic': [0.7, 0.15, 0.05, 0.1]},
-        'Gaming': {'pessimistic': [0.4, 0.2, 0.2, 0.2], 'neutral': [0.5, 0.2, 0.15, 0.15],
-                   'optimistic': [0.6, 0.15, 0.1, 0.15]},
-        'Electronics Manufacturing': {'pessimistic': [0.5, 0.2, 0.2, 0.1], 'neutral': [0.6, 0.15, 0.15, 0.1],
-                                      'optimistic': [0.7, 0.1, 0.1, 0.1]},
-        'Chemical': {'pessimistic': [0.5, 0.2, 0.2, 0.1], 'neutral': [0.6, 0.15, 0.15, 0.1],
-                     'optimistic': [0.7, 0.1, 0.1, 0.1]},
-        'Machinery': {'pessimistic': [0.5, 0.2, 0.2, 0.1], 'neutral': [0.6, 0.15, 0.15, 0.1],
-                      'optimistic': [0.7, 0.1, 0.1, 0.1]},
-        'Automation': {'pessimistic': [0.5, 0.2, 0.2, 0.1], 'neutral': [0.6, 0.15, 0.15, 0.1],
-                       'optimistic': [0.7, 0.1, 0.1, 0.1]},
-        'New Energy': {'pessimistic': [0.4, 0.3, 0.1, 0.2], 'neutral': [0.5, 0.25, 0.1, 0.15],
-                       'optimistic': [0.6, 0.2, 0.05, 0.15]},
-        'default': {'pessimistic': [0.5, 0.3, 0.1, 0.1], 'neutral': [0.6, 0.2, 0.1, 0.1],
-                    'optimistic': [0.7, 0.15, 0.1, 0.05]}
+        # Traditional industries - Reduced DCF weight, increased PB weight (资产重估)
+        'Food & Beverage': {'pessimistic': [0.3, 0.3, 0.2, 0.2], 'neutral': [0.4, 0.25, 0.2, 0.15],
+                            'optimistic': [0.5, 0.2, 0.15, 0.15]},  # DCF权重降低
+        'Food': {'pessimistic': [0.3, 0.3, 0.2, 0.2], 'neutral': [0.4, 0.25, 0.2, 0.15],
+                 'optimistic': [0.5, 0.2, 0.15, 0.15]},
+        'Food Processing': {'pessimistic': [0.3, 0.3, 0.2, 0.2], 'neutral': [0.4, 0.25, 0.2, 0.15],
+                            'optimistic': [0.5, 0.2, 0.15, 0.15]},
+        'Dairy Products': {'pessimistic': [0.3, 0.3, 0.2, 0.2], 'neutral': [0.4, 0.25, 0.2, 0.15],
+                           'optimistic': [0.5, 0.2, 0.15, 0.15]},
+        'Baijiu': {'pessimistic': [0.4, 0.25, 0.2, 0.15], 'neutral': [0.5, 0.2, 0.15, 0.15],
+                   'optimistic': [0.6, 0.15, 0.15, 0.10]},  # 高毛利行业仍有防御性
+        'Non-ferrous Metals': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                               'optimistic': [0.4, 0.2, 0.25, 0.15]},  # 增加PB权重
+        'Agriculture': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                        'optimistic': [0.4, 0.2, 0.25, 0.15]},
+        'Construction': {'pessimistic': [0.1, 0.3, 0.4, 0.2], 'neutral': [0.2, 0.25, 0.35, 0.2],
+                         'optimistic': [0.3, 0.2, 0.3, 0.2]},  # 建筑行业大幅降低DCF
+        'Building Materials': {'pessimistic': [0.1, 0.3, 0.4, 0.2], 'neutral': [0.2, 0.25, 0.35, 0.2],
+                               'optimistic': [0.3, 0.2, 0.3, 0.2]},
+        'Home Appliances': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                            'optimistic': [0.4, 0.2, 0.25, 0.15]},
+        'Small Appliances': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                             'optimistic': [0.4, 0.2, 0.25, 0.15]},
+        'Seasoning': {'pessimistic': [0.3, 0.3, 0.2, 0.2], 'neutral': [0.4, 0.25, 0.2, 0.15],
+                      'optimistic': [0.5, 0.2, 0.15, 0.15]},
+        'Coal': {'pessimistic': [0.1, 0.3, 0.4, 0.2], 'neutral': [0.2, 0.25, 0.35, 0.2],
+                 'optimistic': [0.3, 0.2, 0.3, 0.2]},  # 夕阳行业大幅降低DCF
+        'Power': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                  'optimistic': [0.4, 0.2, 0.25, 0.15]},  # 公用事业相对稳定
+        'Transportation': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                           'optimistic': [0.4, 0.2, 0.25, 0.15]},
+        'Shipping': {'pessimistic': [0.1, 0.3, 0.4, 0.2], 'neutral': [0.2, 0.25, 0.35, 0.2],
+                     'optimistic': [0.3, 0.2, 0.3, 0.2]},  # 周期性行业
+        'Logistics': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                      'optimistic': [0.4, 0.2, 0.25, 0.15]},
+        'Courier': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                    'optimistic': [0.4, 0.2, 0.25, 0.15]},
+        'Banking': {'pessimistic': [0.1, 0.2, 0.5, 0.2], 'neutral': [0.2, 0.15, 0.45, 0.2],
+                    'optimistic': [0.3, 0.1, 0.4, 0.2]},  # 银行业主要看PB（日本经验）
+        'Securities': {'pessimistic': [0.1, 0.3, 0.4, 0.2], 'neutral': [0.2, 0.25, 0.35, 0.2],
+                       'optimistic': [0.3, 0.2, 0.3, 0.2]},
+        'Real Estate': {'pessimistic': [0.1, 0.2, 0.5, 0.2], 'neutral': [0.15, 0.15, 0.5, 0.2],
+                        'optimistic': [0.2, 0.1, 0.5, 0.2]},  # 房地产主要看PB（日本教训）
+        'Real Estate Services': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                                 'optimistic': [0.4, 0.2, 0.25, 0.15]},
+        'Property Management': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                                'optimistic': [0.4, 0.2, 0.25, 0.15]},
+        'Utilities': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                      'optimistic': [0.4, 0.2, 0.25, 0.15]},
+        'Gas': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                'optimistic': [0.4, 0.2, 0.25, 0.15]},
+        'Environmental Protection': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                                     'optimistic': [0.4, 0.2, 0.25, 0.15]},
+        'Education': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                      'optimistic': [0.4, 0.2, 0.25, 0.15]},
+        'Food Service': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                         'optimistic': [0.4, 0.2, 0.25, 0.15]},
+        'Fertilizer': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                       'optimistic': [0.4, 0.2, 0.25, 0.15]},
+        'Footwear Manufacturing': {'pessimistic': [0.1, 0.3, 0.4, 0.2], 'neutral': [0.2, 0.25, 0.35, 0.2],
+                                   'optimistic': [0.3, 0.2, 0.3, 0.2]},
+
+        # Growth industries - Drastically reduced expectations for growth models
+        'Internet': {'pessimistic': [0.1, 0.3, 0.3, 0.3], 'neutral': [0.2, 0.25, 0.3, 0.25],
+                     'optimistic': [0.3, 0.2, 0.25, 0.25]},  # 互联网增长大幅放缓
+        'Internet Transportation': {'pessimistic': [0.1, 0.3, 0.3, 0.3], 'neutral': [0.2, 0.25, 0.3, 0.25],
+                                    'optimistic': [0.3, 0.2, 0.25, 0.25]},
+        'Internet Advertising': {'pessimistic': [0.1, 0.3, 0.3, 0.3], 'neutral': [0.2, 0.25, 0.3, 0.25],
+                                 'optimistic': [0.3, 0.2, 0.25, 0.25]},
+        'Security': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                     'optimistic': [0.4, 0.2, 0.25, 0.15]},
+        'Biopharmaceuticals': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                               'optimistic': [0.4, 0.2, 0.25, 0.15]},  # 仍有一定防御性
+        'Medical Devices': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                            'optimistic': [0.4, 0.2, 0.25, 0.15]},
+        'Gaming': {'pessimistic': [0.1, 0.3, 0.3, 0.3], 'neutral': [0.2, 0.25, 0.3, 0.25],
+                   'optimistic': [0.3, 0.2, 0.25, 0.25]},  # 娱乐行业受经济影响大
+        'Electronics Manufacturing': {'pessimistic': [0.1, 0.3, 0.4, 0.2], 'neutral': [0.2, 0.25, 0.35, 0.2],
+                                      'optimistic': [0.3, 0.2, 0.3, 0.2]},  # 制造业
+        'Chemical': {'pessimistic': [0.1, 0.3, 0.4, 0.2], 'neutral': [0.2, 0.25, 0.35, 0.2],
+                     'optimistic': [0.3, 0.2, 0.3, 0.2]},
+        'Machinery': {'pessimistic': [0.1, 0.3, 0.4, 0.2], 'neutral': [0.2, 0.25, 0.35, 0.2],
+                      'optimistic': [0.3, 0.2, 0.3, 0.2]},
+        'Automation': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                       'optimistic': [0.4, 0.2, 0.25, 0.15]},  # 自动化仍有结构性需求
+        'New Energy': {'pessimistic': [0.1, 0.3, 0.3, 0.3], 'neutral': [0.2, 0.25, 0.3, 0.25],
+                       'optimistic': [0.3, 0.2, 0.25, 0.25]},  # 新能源增长预期下调
+
+        'default': {'pessimistic': [0.2, 0.3, 0.3, 0.2], 'neutral': [0.3, 0.25, 0.3, 0.15],
+                    'optimistic': [0.4, 0.2, 0.25, 0.15]}
     }
 
     # Monitoring parameters
@@ -387,6 +398,19 @@ class AdvancedIntrinsicValueCalculator:
         """
         if fcf is None or fcf <= 0 or discount_rate <= 0 or terminal_growth >= discount_rate:
             return None
+
+        # 添加合理性检查
+        # 1. 增长率不能超过折现率
+        if growth_rate >= discount_rate * 0.8:
+            growth_rate = discount_rate * 0.8
+
+        # 2. 永续增长率不能超过经济增长率上限
+        terminal_growth = min(terminal_growth, 0.03)  # 不超过3%
+
+        # 3. 市盈率上限检查
+        max_pe = discount_rate / (discount_rate - terminal_growth)
+        if max_pe > 30:  # 合理上限
+            terminal_growth = discount_rate - discount_rate / 30
 
         try:
             present_values = []
@@ -496,9 +520,9 @@ class AdvancedIntrinsicValueCalculator:
                 return None
 
             scenarios = {
-                'pessimistic': {'multiplier': 0.7},
+                'pessimistic': {'multiplier': 0.5},
                 'neutral': {'multiplier': 1.0},
-                'optimistic': {'multiplier': 1.3}
+                'optimistic': {'multiplier': 2}
             }
 
             results = {}
@@ -566,6 +590,19 @@ class AdvancedIntrinsicValueCalculator:
                     weighted_value += ddm_val * w_ddm
                     models['DDM'] = ddm_val
 
+                ebitda = info.get('ebitda', 0)
+                enterprise_value = info.get('enterpriseValue', 0)
+
+                if ebitda > 0 and enterprise_value > 0:
+                    ev_ebitda_ratio = enterprise_value / ebitda
+                    # 如果DCF估值对应的EV/EBITDA过高，需要调整
+                    if dcf_val and shares > 0:
+                        implied_ev = dcf_val * shares
+                        implied_ev_ebitda = implied_ev / ebitda if ebitda > 0 else 0
+
+                        # 限制在合理范围内（如8-15倍）
+                        if implied_ev_ebitda > 20:  # 过高
+                            dcf_val = (ebitda * 15) / shares
                 # 确保价值为正
                 final_value = max(weighted_value, 0.01)  # 最小值为0.01
 

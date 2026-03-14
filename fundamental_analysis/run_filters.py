@@ -28,7 +28,7 @@ def roe_filter():
         for ticker in generator:
             try:
                 stock = Stock_Info(ticker)
-                roe = stock.roe_filter(0.20, 0.15)
+                roe = stock.roe_filter(0.15, 0.1)
                 if roe[0]:
                     average_roe = roe[1]
                     stock_watch_list.append((ticker, average_roe))
@@ -159,7 +159,7 @@ def save_results_to_csv(stock_list, filename="buffett_analysis_results.csv"):
 if __name__ == "__main__":
     # Run the enhanced Buffett-style analysis
     print("Starting Warren Buffett style analysis...")
-    stock_watch_list = buffett_style_filter(min_score=7)
+    stock_watch_list = buffett_style_filter(min_score=8)
     
     # Sort by total score
     stock_watch_list.sort(key=lambda x: x[1]['total_score'], reverse=True)

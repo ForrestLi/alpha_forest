@@ -1,0 +1,26 @@
+Alpha Forest Phase 2 功能验证报告
+==================================================
+验证时间: 2026-02-07 22:18:05
+总测试数: 17
+成功测试: 17
+失败测试: 0
+
+详细测试结果:
+------------------------------
+✓ 导入_IndustryLifecycleAnalyzer: IndustryLifecycleAnalyzer 类成功导入
+✓ 导入_CompetitivePressureAnalyzer: CompetitivePressureAnalyzer 类成功导入
+✓ 导入_DynamicParameterAdjuster: DynamicParameterAdjuster 类成功导入
+✓ 导入_GrowthDecayOptimizer: GrowthDecayOptimizer 类成功导入
+✓ 生命周期_Internet Platform: Internet Platform 正确识别为 growth
+✓ 生命周期_Banking: Banking 正确识别为 mature
+✓ 生命周期_Biotechnology: Biotechnology 正确识别为 emerging
+✓ 生命周期_Coal: Coal 正确识别为 decline
+✓ 竞争_BABA: BABA 竞争因子为 0.800
+✓ 竞争_TSLA: TSLA 竞争因子为 0.850
+✓ 竞争_JPM: JPM 竞争因子为 0.900
+✓ 增长衰减_Internet Platform: Internet Platform 增长衰减比为 0.522
+✓ 增长衰减_Banking: Banking 增长衰减比为 0.656
+✓ 增长衰减_Semiconductor: Semiconductor 增长衰减比为 0.410
+✓ 动态调整_growth_rate: growth_rate 从 0.120 调整为 0.077
+✓ 动态调整_discount_rate: discount_rate 从 0.100 调整为 0.115
+✓ 动态调整_target_margin: target_margin 从 0.150 调整为 0.165
