@@ -316,7 +316,7 @@ class Stock_Info:
         analysis = {}
         
         # 1. ROE Analysis (0-2 points)
-        roe_result = self.roe_filter(0.15, 0.09)
+        roe_result = self.roe_filter(0.19, 0.10)
         analysis['roe'] = {'pass': roe_result[0], 'value': roe_result[1]}
         if roe_result[0]:
             score += 2

@@ -5,17 +5,19 @@ description = "some alpha ideas based on investment gurus' papers"
 authors = ["forrest.li"]
 license = "MIT"
 readme = "README.md"
-email = "forrest.shijili@gmail.com"
-
+packages = [
+    { include = "fundamental_analysis" },
+]
 [tool.poetry.dependencies]
-python = "^3.11"
+python = "^3.12"
 yfinance = "^0.2.55"
 pandas = "^2.2.3"
-pandas-ta = "^0.3.14b0"
+pandas-ta = "^0.4.67b0"
 sqlalchemy = "^2.0.36"
 xgboost = "^2.1.2"
 matplotlib = "^3.9.2"
 seaborn = "^0.13.2"
+talib = "^0.6.6"
 
 
 [build-system]

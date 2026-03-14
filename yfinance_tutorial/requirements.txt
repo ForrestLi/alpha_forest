@@ -1,0 +1,35 @@
+# 股票监控系统依赖包
+# 生成日期: 2024-01-15
+
+# 核心数据获取和分析
+yfinance
+pandas
+numpy
+
+# 技术指标计算
+pandas-ta
+
+# 定时任务调度
+schedule
+
+# 邮件发送
+secure-smtplib
+
+# 网页数据抓取
+requests
+beautifulsoup4
+lxml
+
+# 机器学习估值（可选）
+scikit-learn
+
+# 数据可视化（可选）
+matplotlib
+plotly
+
+# Web界面（可选）
+streamlit
+flask
+
+# 数据库支持（可选）
+sqlalchemy

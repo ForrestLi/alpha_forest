@@ -23,12 +23,12 @@ def roe_filter():
         vaid_hk_ticker_generator(),
         vaid_techboard_ticker_generator(),
         vaid_b_ticker_generator(),
-        sp_500_generator(),
+        #sp_500_generator(),
     ]:
         for ticker in generator:
             try:
                 stock = Stock_Info(ticker)
-                roe = stock.roe_filter(0.15, 0.09)
+                roe = stock.roe_filter(0.15, 0.1)
                 if roe[0]:
                     average_roe = roe[1]
                     stock_watch_list.append((ticker, average_roe))
@@ -36,7 +36,7 @@ def roe_filter():
                         f"ticker {ticker} with roe = {average_roe} has been appended to stock watch list"
                     )
                     # pickle_file_path = "D:/alpha_forest/data"
-                    # yt = stock._ticker
+                    # yt = stock._ticker3
                     # for attr in dir(yt):
                     #    if isinstance(getattr(ticker, attr), pd.DataFrame):
                     #        yt.__getattribute__(attr).to_pickle(
@@ -75,7 +75,7 @@ def buffett_style_filter(min_score=7):
         vaid_shanghai_ticker_generator(),
         vaid_hk_ticker_generator(),
         vaid_techboard_ticker_generator(),
-        sp_500_generator(),
+        #sp_500_generator(),
     ]:
         for ticker in generator:
             try:
@@ -130,10 +130,10 @@ def save_results_to_csv(stock_list, filename="buffett_analysis_results.csv"):
 
 
 # step 1:
-stock_watch_list = roe_filter()
-stock_watch_list.sort(key=lambda a: a[1])
-logger.info(f"raw stock watch list: {stock_watch_list}")
-print(f"final target with score:: {piotroski_score_filter(stock_watch_list)}")
+#stock_watch_list = roe_filter()
+#stock_watch_list.sort(key=lambda a: a[1])
+#logger.info(f"raw stock watch list: {stock_watch_list}")
+#print(f"final target with score:: {piotroski_score_filter(stock_watch_list)}")
 
 """Rank from lowest score to highest score for further analysis: remove the ones less than score 5 
 [ final target [(
@@ -159,7 +159,7 @@ print(f"final target with score:: {piotroski_score_filter(stock_watch_list)}")
 if __name__ == "__main__":
     # Run the enhanced Buffett-style analysis
     print("Starting Warren Buffett style analysis...")
-    stock_watch_list = buffett_style_filter(min_score=7)
+    stock_watch_list = buffett_style_filter(min_score=8)
     
     # Sort by total score
     stock_watch_list.sort(key=lambda x: x[1]['total_score'], reverse=True)

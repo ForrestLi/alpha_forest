@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpha Forest - Regime Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #e2e8f0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .timestamp {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .card h3 {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .big-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+        .chart-section {
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .chart-section h2 {
+            color: #e2e8f0;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .chart-container {
+            position: relative;
+            height: 250px;
+            width: 100%;
+        }
+        .chart-container-wide {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        .signal-box {
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.15), rgba(167, 139, 250, 0.15));
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+        }
+        .signal-box h2 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        .signal-content {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .signal-state {
+            font-size: 2.5rem;
+            font-weight: bold;
+            min-width: 150px;
+        }
+        .signal-details {
+            flex: 1;
+            min-width: 200px;
+        }
+        .signal-details p {
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+        .prob-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .prob-bar-item {
+            display: grid;
+            grid-template-columns: 60px 1fr 50px;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+        .bar-track {
+            height: 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.5s ease;
+        }
+        .sotp-section {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(96, 165, 250, 0.1));
+        }
+        .sotp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .sotp-card {
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+        .sotp-card h3 {
+            color: #94a3b8;
+            font-size: 0.75rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .sotp-value {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #e2e8f0;
+        }
+        .sotp-recommendation {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+        .rec-badge {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .rec-details p {
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+        }
+        .sotp-fair {
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            text-align: center;
+        }
+        .fair-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8rem; }
+            .signal-content { flex-direction: column; align-items: flex-start; }
+            .sotp-recommendation { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="header">
+            <h1>Alpha Forest - Regime Dashboard</h1>
+            <p class="timestamp">Generated: 2026-02-22 21:26:14</p>
+        </div>
+        
+        <div class="summary-cards">
+            <div class="card">
+                <h3>Total Weeks</h3>
+                <p class="big-number">180</p>
+            </div>
+            <div class="card">
+                <h3>Total Folds</h3>
+                <p class="big-number">45</p>
+            </div>
+            <div class="card">
+                <h3>Avg Position</h3>
+                <p class="big-number">68.9%</p>
+            </div>
+            <div class="card">
+                <h3>Position Std</h3>
+                <p class="big-number">24.5%</p>
+            </div>
+        </div>
+        
+        <div class="chart-section">
+            <h2>Regime Distribution</h2>
+            <div class="chart-container">
+                <canvas id="regimeDistChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="chart-section">
+            <h2>Position Sizing by Regime</h2>
+            <div class="chart-container">
+                <canvas id="positionChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="chart-section">
+            <h2>Regime Probability Timeline (Last 40 Weeks)</h2>
+            <div class="chart-container-wide">
+                <canvas id="timelineChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="signal-box" style="border-left: 4px solid #ef4444;">
+            <h2>Current Trading Signal</h2>
+            <div class="signal-content">
+                <div class="signal-state" style="color: #ef4444">
+                    Bear
+                </div>
+                <div class="signal-details">
+                    <p><strong>Position Adjustment:</strong> 49.5%</p>
+                    <div class="prob-bars">
+                        <div class="prob-bar-item">
+                            <span>Bull</span>
+                            <div class="bar-track"><div class="bar-fill" style="width:8.953752747945835%; background:#22c55e;"></div></div>
+                            <span>9%</span>
+                        </div>
+                        <div class="prob-bar-item">
+                            <span>Bear</span>
+                            <div class="bar-track"><div class="bar-fill" style="width:66.1591175041747%; background:#ef4444;"></div></div>
+                            <span>66%</span>
+                        </div>
+                        <div class="prob-bar-item">
+                            <span>HighVol</span>
+                            <div class="bar-track"><div class="bar-fill" style="width:24.887129747879467%; background:#f59e0b;"></div></div>
+                            <span>25%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chart-section sotp-section">
+            <h2>SOTP Valuation Analysis</h2>
+            <div class="sotp-grid">
+                <div class="sotp-card">
+                    <h3>Current Price</h3>
+                    <p class="sotp-value">$154.45</p>
+                </div>
+                <div class="sotp-card">
+                    <h3>Intrinsic Value</h3>
+                    <p class="sotp-value">$911.35</p>
+                </div>
+                <div class="sotp-card">
+                    <h3>Discount</h3>
+                    <p class="sotp-value" style="color: #22c55e;">490.1%</p>
+                </div>
+                <div class="sotp-card">
+                    <h3>Margin of Safety</h3>
+                    <p class="sotp-value">40.3%</p>
+                </div>
+            </div>
+            <div class="sotp-recommendation">
+                <div class="rec-badge" style="background: #22c55e;">
+                    UNDERVALUED
+                </div>
+                <div class="rec-details">
+                    <p><strong>Score:</strong> 100/100</p>
+                    <p><strong>Position:</strong> 59.4%</p>
+                    <p><strong>Recommendation:</strong> STRONG_BUY</p>
+                </div>
+            </div>
+            <div class="sotp-fair">
+                <p><strong>Regime-Adjusted Fair Value:</strong> <span class="fair-value">$544.53</span></p>
+            </div>
+        </div>
+        
+    </div>
+    <script>
+        const chartData = {"regimeDistChart": {"type": "doughnut", "data": {"labels": ["Bull", "Bear", "HighVol"], "datasets": [{"data": [89, 41, 50], "backgroundColor": ["#22c55e", "#ef4444", "#f59e0b"], "borderWidth": 0}]}, "options": {"responsive": true, "plugins": {"legend": {"position": "bottom", "labels": {"color": "#e2e8f0"}}}}}, "positionChart": {"type": "bar", "data": {"labels": ["Bull", "Bear", "HighVol"], "datasets": [{"label": "Avg Position %", "data": [91.2, 56.4, 39.5], "backgroundColor": ["#22c55e", "#ef4444", "#f59e0b"], "borderRadius": 8}]}, "options": {"responsive": true, "plugins": {"legend": {"display": false}}, "scales": {"y": {"beginAtZero": true, "max": 100, "ticks": {"color": "#94a3b8"}, "grid": {"color": "rgba(255,255,255,0.1)"}}, "x": {"ticks": {"color": "#94a3b8"}, "grid": {"display": false}}}}}, "timelineChart": {"type": "line", "data": {"labels": [166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205], "datasets": [{"label": "Bull", "data": [2.2930183435668946e-06, 9.491938440579062e-05, 0.0043068913178705495, 0.08429046457438194, 0.6549835965258638, 0.6839141870674826, 0.7382934576437592, 0.9901475611842455, 0.0448997663366128, 0.3179328182528317, 0.7944345682051464, 0.9968713418599267, 0.0333381863562854, 0.0037464254250206205, 0.0017778764375668366, 0.0033135618806692173, 4.503801982799032e-09, 6.9284099889767e-05, 0.0005502254143416516, 4.225561006541539e-08, 0.0015400143500761694, 0.0013902230473020894, 0.001280586758910366, 0.0002703978253943564, 0.0023919190628339366, 0.03292260253799714, 0.7016358445844281, 0.8685982737918697, 0.9846335595424047, 0.998535495596535, 0.6035930846316359, 0.9946427323451826, 0.9935091698036517, 0.9939744693815881, 0.9756047614705549, 0.46350320298914244, 0.1482216020334091, 0.3830695990337192, 0.2262606965962516, 0.08953752747945835], "borderColor": "#22c55e", "backgroundColor": "rgba(34, 197, 94, 0.2)", "fill": true, "tension": 0.4}, {"label": "Bear", "data": [3.166687875796055e-07, 3.7149870473245763e-07, 1.7918966515331716e-06, 5.344183008124996e-05, 0.02878623089644576, 0.0005599007157618494, 0.23450633154965658, 0.003589435827120149, 0.9550995454783032, 0.6818561048038925, 0.20556542742525993, 0.0031284109780199943, 0.9665964247055443, 0.996253558723519, 0.9982220030906359, 0.996676548899576, 0.00030789278294008943, 0.0005562313516797031, 0.22601944128462265, 0.12824192700001694, 0.9984228223356201, 0.9985804408117045, 0.99741494577085, 0.9997219301193213, 0.3590131077523376, 0.545018333368313, 0.0406414778979229, 0.004981304577720997, 0.0003040688285670712, 3.8129877688580147e-05, 0.000799931439168379, 0.00023618652561585612, 6.638425520602838e-06, 3.660977711117757e-05, 0.00043187303509298385, 0.10608934246561345, 0.14393916998547948, 0.16095449838994133, 0.3826557432431308, 0.661591175041747], "borderColor": "#ef4444", "backgroundColor": "rgba(239, 68, 68, 0.2)", "fill": true, "tension": 0.4}, {"label": "HighVol", "data": [0.9999973903128688, 0.9999047091168896, 0.995691316785478, 0.9156560935955368, 0.31623017257769037, 0.31552591221675547, 0.02720021080658419, 0.006263002988634383, 6.88185083942676e-07, 0.00021107694327596928, 4.369593673851079e-09, 2.471620533645703e-07, 6.538893817031742e-05, 1.5851460508637434e-08, 1.204717974061044e-07, 9.889219754899234e-06, 0.999692102713258, 0.9993744845484305, 0.7734303333010357, 0.871758030744373, 3.716331430391836e-05, 2.9336140993357724e-05, 0.0013044674702396202, 7.672055284304927e-06, 0.6385949731848285, 0.42205906409369, 0.2577226775176491, 0.1264204216304093, 0.015062371629028246, 0.0014263745257764278, 0.39560698392919585, 0.005121081129201366, 0.006484191770827752, 0.005988920841300818, 0.023963365494352164, 0.43040745454524415, 0.7078392279811113, 0.4559759025763394, 0.3910835601606176, 0.24887129747879466], "borderColor": "#f59e0b", "backgroundColor": "rgba(245, 158, 11, 0.2)", "fill": true, "tension": 0.4}]}, "options": {"responsive": true, "interaction": {"mode": "index", "intersect": false}, "plugins": {"legend": {"position": "top", "labels": {"color": "#e2e8f0"}}}, "scales": {"y": {"beginAtZero": true, "max": 1, "ticks": {"color": "#94a3b8"}, "grid": {"color": "rgba(255,255,255,0.1)"}}, "x": {"ticks": {"color": "#94a3b8"}, "grid": {"display": false}}}}}};
+        
+        // Register Chart.js
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.borderColor = 'rgba(255,255,255,0.1)';
+        
+        // Create all charts
+        Object.keys(chartData).forEach(chartId => {
+            const ctx = document.getElementById(chartId);
+            if (ctx) {
+                new Chart(ctx, chartData[chartId]);
+            }
+        });
+    </script>
+</body>
+</html>
